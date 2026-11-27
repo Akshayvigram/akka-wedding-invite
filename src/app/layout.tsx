@@ -22,10 +22,32 @@ const body = EB_Garamond({
   weight: ["400", "500", "600"],
 });
 
+const title = "Nirmal & Sivadharshini - Wedding Invitation";
+const description =
+  "Join us as we celebrate the wedding of Nirmal Vijay R & Sivadharshini A K, December 2026, Samayapuram.";
+
 export const metadata: Metadata = {
-  title: "Nirmal & Sivadharshini - Wedding Invitation",
-  description:
-    "Join us as we celebrate the wedding of Nirmal Vijay R & Sivadharshini A K, December 2026, Samayapuram.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nirmal & Sivadharshini",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

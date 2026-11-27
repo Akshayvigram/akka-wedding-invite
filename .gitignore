@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# large original source photo (only the compressed public/og-image.jpg is used)
+/public/NIS09525.jpg
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
