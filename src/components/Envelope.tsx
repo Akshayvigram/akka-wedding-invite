@@ -12,11 +12,20 @@ import ArchFrame from "./decor/ArchFrame";
 
 const petals = Array.from({ length: 10 });
 
-export default function Envelope({ onOpen }: { onOpen: () => void }) {
+export default function Envelope({
+  onOpen,
+  onPlayMusic,
+}: {
+  onOpen: () => void;
+  onPlayMusic?: () => void;
+}) {
   const [closing, setClosing] = useState(false);
 
   function handleOpen() {
     setClosing(true);
+    // fire inside the click handler itself so it still counts as
+    // user-initiated for the browser's audio-autoplay policy
+    onPlayMusic?.();
     setTimeout(onOpen, 650);
   }
 
