@@ -29,6 +29,11 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     title,
     description,
