@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf3e2;
+  --ivory-deep: #f3e8cd;
+  --maroon: #6b1420;
+  --maroon-soft: #8a2332;
+  --bronze: #9c6b3f;
+  --gold: #b8872e;
+  --leaf: #3f7d3a;
+  --marigold: #e2912d;
+
+  --background: var(--ivory);
+  --foreground: var(--maroon);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-script: var(--font-script);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.bg-paper {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(184, 135, 46, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(184, 135, 46, 0.06), transparent 40%);
+}
+
+.card-panel {
+  background: color-mix(in srgb, var(--ivory-deep) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(184, 135, 46, 0.4);
+  box-shadow: 0 8px 30px rgba(107, 20, 32, 0.1);
+}
+
+@keyframes envelope-open {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.envelope-closing {
+  animation: envelope-open 0.7s ease-in forwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1deg); }
+}
+
+.animate-sway {
+  animation: sway 7s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) rotate(0deg); opacity: 1; }
+  25% { transform: scaleY(1.1) scaleX(0.94) rotate(-2deg); opacity: 0.92; }
+  50% { transform: scaleY(0.94) scaleX(1.06) rotate(2deg); opacity: 1; }
+  75% { transform: scaleY(1.05) scaleX(0.97) rotate(-1deg); opacity: 0.95; }
+}
+
+.animate-flicker {
+  animation: flicker 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1.3); }
+  50% { opacity: 0.85; transform: scale(1.55); }
+}
+
+.animate-glow {
+  animation: glow-pulse 4s ease-in-out infinite;
 }
